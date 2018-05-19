@@ -1,4 +1,9 @@
-Welcome to the T47 wiki!
+# Event Log
+
+# add function for sensor detection
+
+![](http://o6qns6y6x.bkt.clouddn.com/18-5-19/50796305.jpg)
+
 
 # Now Python!!!
 
