@@ -2,7 +2,7 @@
 
 # 对存在跌倒的步行姿态分析
 
-```
+```python
 # ======================================读取任意数据,产生非规格化数据======================================
 import numpy as np
 from numpy import convolve
@@ -39,7 +39,7 @@ plt.title('avrage acc')
 
 plt.show()
 
-'''#短时傅立叶变换
+'''#短时傅立叶变换 ；效果很不好
 #减小fftsize from 256 to 32, hop is step is 16
 def stft(x, fftsize=32, overlap=2):   
     hop =(int) (fftsize / overlap)
@@ -53,16 +53,18 @@ for i, amp in enumerate(stft_signal):
     energy_signal.append(np.sum(np.power(abs(stft_signal[i]),2)))
     #将傅立叶变换后的信号取平方了，然后不断累加。'''
 
+### 高通后进行fft
+
 b,a = signal.butter(3,0.10,'high')  
 sf = signal.filtfilt(b,a,m)  
 
 plt.figure(figsize=(12,4))
 pl.plot(sf)
-pl.title('HPF高通滤波后')
+pl.title('High Pass Filter')
 pl.axis('tight')  
 
 
-'''展示频域图像，经过了stft的'''
+'''展示频域图像，经过了高通后。  fft的'''
 plt.figure(figsize=(12,4))
 plt.plot(np.fft.fft(sf))
 plt.xlabel('Freq')
@@ -119,6 +121,8 @@ for i ,val in enumerate(valmean_nor):
     saveFile.write(str(valmean_nor[i]) + ',' +str(valmax_nor[i]) + ',' + str(valmin_nor[i]) + ',' + str(valstd_nor[i]) + ',' + str(valenergy_nor[i])+','+ str(energy_signal_nor[i]) + ',' + str(file_data[i][6]))
     saveFile.write('\n')
 saveFile.close()
+
+
 ```
 
 ![](http://o6qns6y6x.bkt.clouddn.com/18-6-1/99164978.jpg)
