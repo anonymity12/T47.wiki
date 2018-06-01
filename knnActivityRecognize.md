@@ -1,3 +1,7 @@
+[toc]
+
+# 预处理，仅仅是显示一些时域，频域波形
+
 ```
 import numpy as np
 from numpy import convolve
@@ -131,3 +135,10 @@ for i ,val in enumerate(valmean):
 ```
 
 ![](http://o6qns6y6x.bkt.clouddn.com/18-6-1/57942949.jpg)
+
+
+# 通过一个步行的训练去验证跑步的数据
+
+希望结果是：50%以上的否定。
+
+结果是100%的肯定（混淆了跑步和步行）
